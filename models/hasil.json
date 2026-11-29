@@ -1,0 +1,206 @@
+{
+  "audit": {
+    "jumlah_baris": 248,
+    "kolom_asli": [
+      "education",
+      "age",
+      "parity",
+      "induced",
+      "case",
+      "spontaneous",
+      "stratum",
+      "pooled.stratum"
+    ],
+    "kolom_dibuang": [
+      "stratum",
+      "pooled.stratum"
+    ],
+    "tipe_data": {
+      "education": "str",
+      "age": "int64",
+      "parity": "int64",
+      "induced": "int64",
+      "case": "int64",
+      "spontaneous": "int64",
+      "stratum": "int64",
+      "pooled.stratum": "int64"
+    },
+    "missing_per_kolom": {
+      "education": 0,
+      "age": 0,
+      "parity": 0,
+      "induced": 0,
+      "case": 0,
+      "spontaneous": 0,
+      "stratum": 0,
+      "pooled.stratum": 0
+    },
+    "duplikat_baris_penuh": 31,
+    "duplikat_pada_kolom_fitur": 57,
+    "distribusi_target": {
+      "0": 165,
+      "1": 83
+    },
+    "nilai_tidak_wajar": [
+      "age di luar 15-50 tahun: 0 baris",
+      "parity negatif: 0 baris",
+      "induced negatif: 0 baris",
+      "spontaneous negatif: 0 baris",
+      "label education tak dikenal: 0 baris"
+    ],
+    "matching_konstan": {
+      "jumlah_set": 83,
+      "education": 83,
+      "age": 83,
+      "parity": 83
+    },
+    "ringkasan_numerik": {
+      "age": {
+        "count": 248.0,
+        "mean": 31.5,
+        "std": 5.25,
+        "min": 21.0,
+        "25%": 28.0,
+        "50%": 31.0,
+        "75%": 35.25,
+        "max": 44.0
+      },
+      "parity": {
+        "count": 248.0,
+        "mean": 2.09,
+        "std": 1.25,
+        "min": 1.0,
+        "25%": 1.0,
+        "50%": 2.0,
+        "75%": 3.0,
+        "max": 6.0
+      },
+      "induced": {
+        "count": 248.0,
+        "mean": 0.57,
+        "std": 0.74,
+        "min": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 1.0,
+        "max": 2.0
+      },
+      "case": {
+        "count": 248.0,
+        "mean": 0.33,
+        "std": 0.47,
+        "min": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 1.0,
+        "max": 1.0
+      },
+      "spontaneous": {
+        "count": 248.0,
+        "mean": 0.58,
+        "std": 0.73,
+        "min": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 1.0,
+        "max": 2.0
+      }
+    },
+    "alasan_kolom_dibuang": {
+      "stratum": "Nomor matched set (pasangan kasus-kontrol). Ini ID desain studi, bukan sifat pasien; tidak tersedia untuk pasien baru dan menyebabkan bocoran struktur.",
+      "pooled.stratum": "Nomor stratum gabungan. Alasan sama dengan stratum: artefak desain matching, bukan ciri pasien.",
+      "(kolom indeks baris)": "Nomor urut baris dari ekspor CSV; tidak punya makna."
+    }
+  },
+  "ukuran": {
+    "train": 197,
+    "test": 51
+  },
+  "perbandingan_cv": [
+    {
+      "model": "Logistic Regression",
+      "cv_auc_mean": 0.7811605773144235,
+      "cv_auc_std": 0.08093339578269441,
+      "param_terbaik": "C=0.1"
+    },
+    {
+      "model": "Random Forest",
+      "cv_auc_mean": 0.7893120649530905,
+      "cv_auc_std": 0.07882517724977528,
+      "param_terbaik": "max_depth=3, min_samples_leaf=1"
+    }
+  ],
+  "baseline_auc": 0.5,
+  "model_terpilih": "Random Forest",
+  "ablasi": {
+    "semua": 0.7893120649530905,
+    "tanpa_turunan": 0.7586378009454933,
+    "riwayat_saja": 0.7238491802594367,
+    "riwayat_parity": 0.7532366968264405,
+    "matching_saja": 0.5032627865961199
+  },
+  "metrik_test": {
+    "threshold": 0.5,
+    "accuracy": 0.7647058823529411,
+    "balanced_accuracy": 0.7058823529411764,
+    "precision": 0.6923076923076923,
+    "recall": 0.5294117647058824,
+    "specificity": 0.8823529411764706,
+    "f1": 0.6,
+    "roc_auc": 0.7880622837370241,
+    "pr_auc": 0.7276467554938043,
+    "prevalensi_kasus": 0.3333333333333333,
+    "confusion": {
+      "tn": 30,
+      "fp": 4,
+      "fn": 8,
+      "tp": 9
+    },
+    "ci95_auc": [
+      0.6271056547619047,
+      0.9151797299802273
+    ]
+  },
+  "kepentingan": [
+    {
+      "fitur": "rasio_kehilangan",
+      "nilai": 0.31292291790715576
+    },
+    {
+      "fitur": "spontaneous",
+      "nilai": 0.1563102813414619
+    },
+    {
+      "fitur": "age",
+      "nilai": 0.12128446008092315
+    },
+    {
+      "fitur": "total_kehilangan",
+      "nilai": 0.1157134782485559
+    },
+    {
+      "fitur": "ada_keguguran_spontan",
+      "nilai": 0.10898349544304987
+    },
+    {
+      "fitur": "total_kehamilan",
+      "nilai": 0.05921336100509998
+    },
+    {
+      "fitur": "parity",
+      "nilai": 0.049329480527911994
+    },
+    {
+      "fitur": "induced",
+      "nilai": 0.03150409868815498
+    },
+    {
+      "fitur": "pendidikan_ord",
+      "nilai": 0.030087522654731167
+    },
+    {
+      "fitur": "ada_aborsi_induksi",
+      "nilai": 0.014650904102955203
+    }
+  ]
+}
