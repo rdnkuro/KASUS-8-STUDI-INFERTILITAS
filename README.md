@@ -72,5 +72,3 @@ Atau jalankan seluruhnya di Google Colab lewat `notebook/kasus08_infert_colab.ip
 - Data test hanya 51 baris, sehingga estimasi performa tidak stabil.
 - Proporsi kasus ditentukan oleh desain studi, bukan prevalensi populasi. Probabilitas yang ditampilkan aplikasi **bukan** risiko infertilitas yang sebenarnya.
 - Proyek ini untuk keperluan pembelajaran, **bukan alat diagnosis medis**.
-
-# KASUS-8-STUDI-INFERTILITAS
